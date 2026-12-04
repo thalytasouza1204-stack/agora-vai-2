@@ -1,0 +1,19 @@
+# Projeto Final - Servicos de Rede para a Internet
+# Servico: Uptime Kuma (monitor de status de sites)
+
+services:
+  monitor:
+    image: louislam/uptime-kuma:2
+    container_name: monitor-de-sites
+    restart: unless-stopped
+    environment:
+      - TZ=America/Sao_Paulo
+    ports:
+      # porta_de_fora:porta_do_container
+      - "3050:3001"
+    volumes:
+      # guarda os dados para nao perder ao recriar o container
+      - dados-monitor:/app/data
+
+volumes:
+  dados-monitor:
